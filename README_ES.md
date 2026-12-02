@@ -1,23 +1,19 @@
-# Wan2.2 para vídeos de publicidad
+# Higgsfield AI Skills (publicidad)
 
-Copia de [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2) (licencia Apache 2.0, ver `LICENSE.txt`) más scripts para producir anuncios.
-Commit upstream de referencia: `1ea34ff48f87168174e12956e200b1d908b1c5ff`.
+Copia de [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) (licencia MIT, ver `LICENSE`), commit upstream `27000402070db19d958789d05b3b52b6f4718d7c` (v0.14.0).
+Son skills en Markdown para agentes (Claude Code, Cursor, Codex) que generan imagen y vídeo con [Higgsfield AI](https://higgsfield.ai): anuncios con Marketing Studio, fotos de producto, packs de creatividades, kits de marca, etc.
 
-## Requisitos
-- Linux con GPU NVIDIA y driver CUDA 12.x.
-- **TI2V-5B** (recomendado): ~24 GB de VRAM (RTX 4090/3090), 720p a 24 fps, texto→vídeo e imagen→vídeo.
-- **T2V/I2V-A14B**: más calidad, pero requieren ≥80 GB de VRAM o varias GPU.
-- ~30 GB de disco para TI2V-5B (los A14B ocupan bastante más).
-- Si no tienes GPU: alquila una (RunPod, Vast.ai, Lambda…) y clona este repo allí.
+**Importante:** Higgsfield es un servicio en la nube. Necesitas cuenta de Higgsfield (con créditos) y autenticarte con su CLI; no hace falta GPU local.
 
-## Instalación
-```bash
-git clone https://github.com/reparacioneslaajami-lab/Wan2.2 && cd Wan2.2
-bash scripts/setup.sh            # instala dependencias y descarga TI2V-5B
+## Instalación (Claude Code)
 ```
-
-## Generar un anuncio
-```bash
-bash ads/generate_ad.sh "Close-up of a sneaker rotating on a marble surface, soft studio light, premium commercial" examples/i2v_input.JPG
+/plugin marketplace add higgsfield-ai/skills
+/plugin install higgsfield@higgsfield
 ```
-El resultado queda en `ads/output/`. Plantillas de prompts en `ads/PROMPTS.md`.
+o, con el repositorio clonado: `./setup`. Más opciones en `INSTALL.md` y `README.md`.
+
+## Skills útiles para anuncios
+- `higgsfield-generate`: vídeo/imagen con 30+ modelos y Marketing Studio para anuncios con avatares y productos.
+- `higgsfield-product-photoshoot`: fotos de producto y packs de creatividades para Meta/TikTok/Google.
+- `higgsfield-brandkit`: identidad visual completa.
+- `higgsfield-soul-id`: personaje reutilizable con la misma cara.
